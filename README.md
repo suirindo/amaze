@@ -18,8 +18,8 @@ or run it locally with `cargo run -p amaze-gui` (native) or `task web:serve` (we
 
 ## Features
 
-- **Maze Generation**: 8 different perfect maze algorithms (recursive backtracker, growing tree, Kruskal, Eller, Wilson, hunt-and-kill, sidewinder, binary tree)
-- **Dungeon Generation**: 3 procedural dungeon types (caverns, rooms, winding)
+- **Maze Generation**: Generate perfect mazes with algorithms such as recursive backtracker, Wilson, and randomized Prim. See the [algorithm guide](ALGORITHMS.md#maze-generators) for supported topologies.
+- **Dungeon Generation**: The `gen-dungeon` command accepts `caverns`, `rooms`, `winding`, and `chambers`. See the [dungeon generator guide](ALGORITHMS.md#dungeon-generators) for library generators and how they differ.
 - **Pathfinding**: BFS, DFS, A*, and dead-end filling solvers
 - **GUI**: Interactive visualization with pan/zoom, pathfinding overlay, and mode switching
 - **CLI**: Command-line generation with ASCII and image output

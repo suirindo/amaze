@@ -12,7 +12,9 @@
 //!   binary tree, and Prim.
 //! - **Hexagonal (6-connected) generators**: recursive backtracker,
 //!   growing tree, and Aldous-Broder.
-//! - **Procedural dungeons**: caverns, rooms, and winding layouts.
+//! - **Procedural dungeons**: caverns, rooms, and winding layouts from
+//!   `DungeonWalkGenerator`, and chambers joined by corridors from
+//!   `RoomCorridorGenerator`.
 //! - **Pathfinding solvers**: BFS, DFS, A\*, and dead-end filling,
 //!   all implementing the shared [`preamble::MazeSolver`] trait.
 //! - **Renderers**: Unicode box-drawing characters and PGM images,
