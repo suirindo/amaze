@@ -366,3 +366,55 @@ fn live_origin_shift_on_an_empty_grid_does_nothing() {
 
     assert_eq!(maze.shift(), None);
 }
+
+#[test]
+fn reverse_aldous_broder_is_perfect() {
+    assert_generates_perfect_mazes(ReverseAldousBroder::new);
+    assert_generates_spanning_forests(ReverseAldousBroder::new);
+    assert_carves_match_grid(&ReverseAldousBroder::new(3));
+}
+
+/// Asserts that `make` samples the 192 spanning trees of a 3x3 grid uniformly: every tree
+/// appears, and a chi-square test over 19,200 seeds passes at the 0.1 % level.
+fn assert_uniform_on_3x3<G: MazeGenerator>(make: impl Fn(u64) -> G) {
+    const TREES: u32 = 192;
+    const PER_TREE: u32 = 100;
+    // The 99.9th percentile of the chi-square distribution with 191 degrees of freedom.
+    const CHI_SQUARE_LIMIT: f64 = 259.0;
+
+    let mut counts = std::collections::HashMap::new();
+    for seed in 1..=u64::from(TREES * PER_TREE) {
+        let grid = make(seed).generate(SquareTopology::new(3, 3));
+        let key: u64 = (0..36)
+            .filter(|&bit| grid.is_open(bit / 4, bit % 4))
+            .map(|bit| 1 << bit)
+            .sum();
+        *counts.entry(key).or_insert(0_u32) += 1;
+    }
+
+    assert_eq!(counts.len(), 192, "every spanning tree appears");
+    let expected = f64::from(PER_TREE);
+    let chi_square: f64 = counts
+        .values()
+        .map(|&count| (f64::from(count) - expected).powi(2) / expected)
+        .sum();
+    assert!(chi_square < CHI_SQUARE_LIMIT, "chi-square {chi_square:.1}");
+}
+
+#[test]
+fn reverse_aldous_broder_is_uniform() {
+    assert_uniform_on_3x3(ReverseAldousBroder::new);
+}
+
+#[test]
+fn wilson_and_aldous_broder_are_uniform() {
+    assert_uniform_on_3x3(Wilson::new);
+    assert_uniform_on_3x3(AldousBroder::new);
+}
+
+#[test]
+#[should_panic(expected = "every spanning tree appears")]
+fn uniformity_check_rejects_a_biased_generator() {
+    // Depth-first trees from a fixed start cannot reach every spanning tree.
+    assert_uniform_on_3x3(RecursiveBacktracker::new);
+}
