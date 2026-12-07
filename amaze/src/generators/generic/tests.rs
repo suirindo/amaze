@@ -473,3 +473,24 @@ fn directional_weights_favour_horizontal_passages() {
         "{horizontal} horizontal, {vertical} vertical"
     );
 }
+
+#[test]
+fn fast_forward_aldous_broder_is_uniform() {
+    assert_uniform_on_3x3(FastForwardAldousBroder::new);
+}
+
+#[test]
+fn fast_forward_aldous_broder_spans_every_topology() {
+    assert_generates_spanning_forests(FastForwardAldousBroder::new);
+}
+
+#[test]
+fn fast_forward_aldous_broder_jumps_to_spanning_trees() {
+    // Grids large enough that the walk dawdles and jumps, including diagonal passages
+    // that may not cross.
+    for seed in SEEDS {
+        let generator = FastForwardAldousBroder::new(seed);
+        assert_spanning_forest(&generator.generate(SquareTopology::new(24, 18)), "square");
+        assert_spanning_forest(&generator.generate(Square8Topology::new(16, 12)), "square8");
+    }
+}
