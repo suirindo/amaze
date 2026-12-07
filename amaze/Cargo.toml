@@ -91,6 +91,9 @@ petgraph = ["dep:petgraph", "representations"]
 serde = ["dep:serde"]
 ## Circuit-board trace networks routed with `connector-routing` (needs Rust 1.86)
 circuit = ["dep:connector-routing"]
+## Dungeon corridors routed together with `connector-routing`, so they keep apart (needs
+## Rust 1.86)
+routing = ["dep:connector-routing"]
 ## Moving AI `.map` and `.scen` benchmark export and import
 moving-ai = []
 ## A*, bidirectional and real-time (LRTA*) search on any topology via `heuristic-search`
